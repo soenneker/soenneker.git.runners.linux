@@ -45,11 +45,11 @@
     <ItemGroup>
         <PackageReference Include="Soenneker.Extensions.LoggerConfiguration" Version="11.0.1481" />
         <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.0" />
-        <PackageReference Include="Soenneker.Managers.Runners" Version="11.0.2767" />
+        <PackageReference Include="Soenneker.Managers.Runners" Version="11.0.2768" />
         <PackageReference Include="Soenneker.Utils.File.Download" Version="11.0.1877" />
     </ItemGroup>
     <ItemGroup>
-        <PackageReference Include="Soenneker.Enums.DeployEnvironment" Version="11.0.268" />
+        <PackageReference Include="Soenneker.Enums.DeployEnvironment" Version="11.0.269" />
     </ItemGroup>
     <ItemGroup>
         <PackageReference Include="Soenneker.Extensions.ValueTask" Version="11.0.138" />
