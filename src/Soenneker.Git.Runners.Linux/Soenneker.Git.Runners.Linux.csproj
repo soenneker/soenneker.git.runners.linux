@@ -43,13 +43,13 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Extensions.LoggerConfiguration" Version="11.0.1491" />
+        <PackageReference Include="Soenneker.Extensions.LoggerConfiguration" Version="11.0.1493" />
         <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.0" />
-        <PackageReference Include="Soenneker.Managers.Runners" Version="11.0.2793" />
-        <PackageReference Include="Soenneker.Utils.File.Download" Version="11.0.1895" />
+        <PackageReference Include="Soenneker.Managers.Runners" Version="11.0.2796" />
+        <PackageReference Include="Soenneker.Utils.File.Download" Version="11.0.1898" />
     </ItemGroup>
     <ItemGroup>
-        <PackageReference Include="Soenneker.Enums.DeployEnvironment" Version="11.0.269" />
+        <PackageReference Include="Soenneker.Enums.DeployEnvironment" Version="11.0.271" />
     </ItemGroup>
     <ItemGroup>
         <PackageReference Include="Soenneker.Extensions.ValueTask" Version="11.0.139" />
