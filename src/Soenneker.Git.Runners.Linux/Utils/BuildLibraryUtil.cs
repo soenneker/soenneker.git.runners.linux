@@ -181,14 +181,14 @@ public sealed class BuildLibraryUtil : IBuildLibraryUtil
 
     private async ValueTask NormalizeTimestamps(string dir, CancellationToken ct)
     {
-        var cmd = $"find \"{dir}\" -print0 | xargs -0 touch -d @{_epoch}";
-        await _processUtil.BashRun(cmd, dir, cancellationToken: ct);
+        const string cmd = $"find \"$GIT_BUNDLE_STAGE\" -exec touch -d @{_epoch} {{}} +";
+        await _processUtil.BashRun(cmd, dir, new() { ["GIT_BUNDLE_STAGE"] = dir }, cancellationToken: ct);
     }
 
     private async ValueTask StripAllElfFiles(string root, CancellationToken ct)
     {
-        string cmd = "find \"" + root + "\" -type f \\( -perm -u+x -o -name '*.so*' \\) " +
-                     "-exec sh -c 'file -b \"$1\" | grep -q ELF && strip --strip-unneeded \"$1\"' _ {} \\;";
-        await _processUtil.BashRun(cmd, root, cancellationToken: ct);
+        // Batch paths as positional arguments. As with find -exec ... \;, stripping is best effort.
+        const string cmd = """find "$GIT_BUNDLE_STAGE" -type f \( -perm -u+x -o -name '*.so*' \) -exec sh -c 'for path do case "$(file -b "$path")" in *ELF*) strip --strip-unneeded "$path" ;; esac; done; :' _ {} +""";
+        await _processUtil.BashRun(cmd, root, new() { ["GIT_BUNDLE_STAGE"] = root }, cancellationToken: ct);
     }
 }
