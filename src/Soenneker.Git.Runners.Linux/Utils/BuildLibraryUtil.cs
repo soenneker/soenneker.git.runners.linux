@@ -130,7 +130,7 @@ public sealed class BuildLibraryUtil : IBuildLibraryUtil
 
         // 9) Launcher (plain)
         string wrapperPath = Path.Combine(stageDir, "git.sh");
-        const string script = "#!/bin/bash\n" + "set -euo pipefail\n" + "DIR=$(dirname \"$(readlink -f \"$0\")\")\n" +
+        const string script = "#!/bin/bash\n" + "set -euo pipefail\n" + "SCRIPT=$(readlink -f \"$0\")\nDIR=${SCRIPT%/*}\n" +
                               "export LD_LIBRARY_PATH=\"$DIR/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}\"\n" +
                               "export GIT_EXEC_PATH=\"$DIR/usr/libexec/git-core\"\n" +
                               "export GIT_TEMPLATE_DIR=\"$DIR/usr/share/git-core/templates\"\n" +
