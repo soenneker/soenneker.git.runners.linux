@@ -50,7 +50,7 @@
         <PackageReference Include="Soenneker.Utils.File.Download" Version="11.0.1972" />
     </ItemGroup>
     <ItemGroup>
-        <PackageReference Include="Soenneker.Enums.DeployEnvironment" Version="11.0.281" />
+        <PackageReference Include="Soenneker.Enums.DeployEnvironment" Version="11.0.283" />
     </ItemGroup>
     <ItemGroup>
         <PackageReference Include="Soenneker.Extensions.ValueTask" Version="11.0.144" />
